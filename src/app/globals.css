@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* تعریف متغیرهای تم (روشن، تاریک و نئونی) */
+:root,
+[data-theme='dark'] {
+  --bg-primary: #090d16;
+  --bg-card: #111827;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-primary: #6366f1;
+  --border-color: #1e293b;
+}
+
+[data-theme='light'] {
+  --bg-primary: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --accent-primary: #4f46e5;
+  --border-color: #e2e8f0;
+}
+
+[data-theme='neon'] {
+  --bg-primary: #050510;
+  --bg-card: #0c0c24;
+  --text-primary: #e0fbfc;
+  --text-muted: #72efdd;
+  --accent-primary: #00f5d4;
+  --border-color: #240046;
+}
+
+body {
+  direction: rtl;
+  text-align: right;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-feature-settings: 'ss01';
+}
+
+/* تضمین چپ‌به‌راست بودن فرمول‌های KaTeX در محیط کاملاً RTL */
+.katex-display,
+.katex {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+/* اسکرول‌بار سفارشی */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4f46e5;
+}
